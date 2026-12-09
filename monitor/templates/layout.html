@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f9fd">
+  <title>{% block title %}Гидромонитор{% endblock %}</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='vendor/leaflet.js') }}"></script>
+  <script type="module" src="{{ url_for('static', filename='page.js') }}"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-layout">
+      <a class="brand" href="{{ url_for('index') }}"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>Гидромонитор</a>
+      <nav class="navigation" aria-label="Разделы">
+        {% for endpoint, label in [('index', 'Обзор'), ('map_page', 'Карта'), ('compare_page', 'Сравнение'), ('signal_page', 'Сигналы')] %}
+        <a href="{{ url_for(endpoint, week=week) }}"{% if section == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+      <button class="button primary header-action" type="button" data-new-zone><span aria-hidden="true">+</span> Добавить зону</button>
+    </div>
+  </header>
+  <main class="shell content" id="main">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="shell footer"><strong>Гидромонитор</strong><span>Данные Copernicus Sentinel‑2</span></footer>
+  {% include 'editor.html' %}
+  <script id="settings" type="application/json">{{ settings|tojson }}</script>
+  {% block data %}{% endblock %}
+</body>
+</html>

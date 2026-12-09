@@ -6,7 +6,7 @@ from contextlib import contextmanager
 from datetime import date, timedelta
 from math import cos, isfinite, pi, radians
 
-from .config import ARCHIVE_START, DATA, DEMO, MAX_KM2, MIN_KM2, POLL_MINUTES, STANDARD_KM2, monday, now
+from .config import ARCHIVE_START, DATA, DEMO, MAX_KM2, MIN_KM2, POLL_MINUTES, STANDARD_KM2, data_file, monday, now
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS zones (
@@ -246,4 +246,22 @@ def last_observation(conn, zone_id, revision):
         item = json.loads(row["payload"])
         if item.get("days"):
             return item["days"][-1]
+    return None
+
+
+def last_frame(conn, zone_id=None, until="9999-12-31"):
+    rows = conn.execute("""
+        SELECT r.week, r.payload, r.zone FROM results r
+        JOIN zones z ON z.id=r.zone AND z.revision=r.revision
+        WHERE ((? IS NULL AND z.visible=1) OR z.id=?) AND r.week<=?
+          AND json_extract(r.payload, '$.days[0]') IS NOT NULL
+          AND json_extract(r.payload, '$.rgb') IS NOT NULL
+          AND r.sequence=(SELECT max(s.sequence) FROM results s WHERE
+              s.zone=r.zone AND s.revision=r.revision AND s.week=r.week)
+        ORDER BY r.week DESC, r.zone
+    """, (zone_id, zone_id, str(until)))
+    for row in rows:
+        item = json.loads(row["payload"])
+        if data_file(item["rgb"]).is_file():
+            return item | {"week": row["week"], "zone_id": row["zone"]}
     return None

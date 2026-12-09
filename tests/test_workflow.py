@@ -1,5 +1,7 @@
+import json
 import tempfile
 import unittest
+from datetime import timedelta
 from pathlib import Path
 from unittest.mock import patch
 
@@ -100,6 +102,35 @@ class WorkflowTest(unittest.TestCase):
             "kind": "inland", "start_date": "2025-08-04",
         })
         self.assertEqual(response.status_code, 400)
+
+    def test_empty_new_week_preserves_latest_available_image_and_navigation(self):
+        zone = self.create()
+        current = config.monday(config.now().date())
+        old = current - timedelta(weeks=1)
+        path = self.root / "zones" / str(zone) / "rgb.png"
+        path.parent.mkdir(parents=True)
+        path.write_bytes(b"fixture")
+        observed = {"days": [str(old)], "coverage": 0.96, "water_ha": 23.45,
+                    "rgb": f"zones/{zone}/rgb.png", "scenes": []}
+        empty = {"days": [], "coverage": 0.0, "water_ha": None, "candidates": 0, "scenes": []}
+        with store.db() as conn:
+            for when, result in ((old, observed), (current, empty)):
+                conn.execute("INSERT INTO results VALUES(?,1,?,?,?,1)",
+                             (zone, str(when), str(when), json.dumps(result)))
+        self.assertEqual(self.client.get("/api/overview").json["week"], str(old))
+        page = self.client.get(f"/zones/{zone}?week={current}&signal=1")
+        self.assertEqual(page.status_code, 200)
+        self.assertIn(f'/products/zones/{zone}/rgb.png', page.text)
+        self.assertIn("Доступный кадр за другую неделю", page.text)
+        self.assertNotIn("23,5", page.text)
+        overview = self.client.get("/").text
+        self.assertIn(f"/zones/{zone}?week={old}", overview)
+        self.assertNotIn('id="overview-map"', overview)
+        for route, title in (("/map", "Карта наблюдений"), ("/compare", "Недельное сравнение"),
+                             ("/signals", "Сигналы для проверки")):
+            separate = self.client.get(route)
+            self.assertEqual(separate.status_code, 200)
+            self.assertIn(title, separate.text)
 
 
 if __name__ == "__main__":

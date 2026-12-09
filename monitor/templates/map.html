@@ -1,0 +1,19 @@
+{% extends 'layout.html' %}
+{% from 'components.html' import week_control, zone_href %}
+{% block title %}Карта · Гидромонитор{% endblock %}
+{% block content %}
+<div class="page-head"><div><h1>Карта наблюдений</h1><p>Границы зон и доступные снимки</p></div>
+  {{ week_control(week, week_end, previous, next, current, settings.earliest) }}
+</div>
+<div class="detail-grid map-layout">
+  <section class="surface" aria-label="Географическая карта"><div id="overview-map" class="map" aria-label="Карта зон"></div></section>
+  <section class="surface padded"><h2>Зоны</h2>
+    <ul class="link-list">
+      {% for zone in zones %}
+      <li><a href="{{ zone_href(zone, week) }}"><strong>{{ zone.name }}</strong><small>{{ ('Снимок ' ~ zone.frame.days[-1]|shortdate) if zone.frame else 'Расчётного снимка пока нет' }}</small></a><button type="button" class="button icon-button" data-focus="{{ zone.id }}" aria-label="Показать на карте {{ zone.name }}">⌖</button></li>
+      {% else %}<li>Зоны появятся после добавления.</li>{% endfor %}
+    </ul>
+  </section>
+</div>
+{% endblock %}
+{% block data %}<script id="map-data" type="application/json">{{ zones|tojson }}</script>{% endblock %}

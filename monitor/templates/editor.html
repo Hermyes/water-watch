@@ -1,0 +1,27 @@
+<dialog id="zone-dialog" class="editor">
+  <form id="zone-form">
+    <div class="editor-heading">
+      <div><h2 id="dialog-title">Новая зона</h2><p>Обведите участок или введите координаты.</p></div>
+      <button type="button" class="button icon-button" data-close-editor aria-label="Закрыть">×</button>
+    </div>
+    <div class="form-grid">
+      <label>Название<input name="name" maxlength="80" placeholder="Например, озеро Балхаш" required></label>
+      <label>Наблюдать с<input name="start_date" type="date" required></label>
+      <label class="full">Тип водоёма<select name="kind"><option value="inland">Озеро, река или водохранилище</option><option value="marine">Морское побережье</option></select></label>
+    </div>
+    <div class="editor-map-wrap">
+      <div id="editor-map" aria-label="Карта для выбора границ"></div>
+      <button type="button" class="button" id="draw-zone" aria-pressed="false">Нарисовать прямоугольник</button>
+    </div>
+    <details class="coordinates">
+      <summary>Ввести координаты вручную</summary>
+      <div class="coordinate-grid">
+        {% for key, label in [('west', 'Запад'), ('south', 'Юг'), ('east', 'Восток'), ('north', 'Север')] %}
+        <label>{{ label }}<input name="{{ key }}" type="number" step="any"></label>
+        {% endfor %}
+      </div>
+    </details>
+    <div class="editor-actions"><span id="area-hint">Укажите область на карте.</span><button class="button primary" type="submit">Сохранить зону</button></div>
+    <p class="feedback" id="form-error" role="alert" hidden></p>
+  </form>
+</dialog>

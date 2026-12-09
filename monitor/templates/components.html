@@ -1,0 +1,27 @@
+{% macro week_control(week, week_end, previous, next, current, earliest) %}
+<div class="week-control" aria-label="Неделя наблюдения">
+  {% if previous >= earliest %}<a class="week-arrow" data-week="{{ previous }}" href="?week={{ previous }}" aria-label="Предыдущая неделя">‹</a>
+  {% else %}<span class="week-arrow disabled" aria-hidden="true">‹</span>{% endif %}
+  <label class="date-control">
+    <span>{{ week|shortdate|replace(' ' ~ week[:4], '') }} — {{ week_end|shortdate }}</span>
+    <input type="date" data-week-input value="{{ week }}" max="{{ current }}" aria-label="Выбрать неделю">
+  </label>
+  {% if next <= current %}<a class="week-arrow" data-week="{{ next }}" href="?week={{ next }}" aria-label="Следующая неделя">›</a>
+  {% else %}<span class="week-arrow disabled" aria-hidden="true">›</span>{% endif %}
+</div>
+{% endmacro %}
+
+{% macro zone_badge(zone) %}
+  {% if zone.error %}<span class="badge warning">Задержка</span>
+  {% elif zone.alerts %}<span class="badge warning">Проверить</span>
+  {% elif zone.running %}<span class="badge active">Обработка</span>
+  {% elif zone.status == 'ready' %}<span class="badge active">Есть данные</span>
+  {% elif zone.status == 'partial' %}<span class="badge muted">Мало данных</span>
+  {% elif not zone.enabled %}<span class="badge muted">{{ 'Архив' if zone.archive else 'На паузе' }}</span>
+  {% elif zone.status == 'empty' %}<span class="badge muted">Нет снимков</span>
+  {% else %}<span class="badge active">В очереди</span>{% endif %}
+{% endmacro %}
+
+{% macro zone_href(zone, week) -%}
+{{ url_for('zone_page', zone_id=zone.id, week=week) if zone.selected and zone.selected.days else url_for('zone_page', zone_id=zone.id) }}
+{%- endmacro %}

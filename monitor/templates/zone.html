@@ -1,0 +1,86 @@
+{% extends 'layout.html' %}
+{% from 'components.html' import week_control %}
+{% block title %}{{ zone.name }} · Гидромонитор{% endblock %}
+{% block content %}
+<a class="breadcrumb" href="{{ url_for('index', week=week) }}">← К обзору зон</a>
+<div class="page-head"><div><h1>{{ zone.name }}</h1><p>{{ 'Морское побережье' if zone.kind == 'marine' else 'Внутренние воды' }} · с {{ zone.start_date|shortdate }}</p></div>
+  {{ week_control(week, week_end, previous, next, current, settings.earliest) }}
+</div>
+{% if result.error %}<p class="status-line">{{ result.error }}</p>
+{% elif result.running %}<p class="status-line">Снимки выбранной недели обрабатываются.</p>
+{% elif not zone.enabled %}<p class="status-line">{{ 'Демонстрационный архив' if zone.archive else 'Мониторинг на паузе' }}</p>{% endif %}
+<section class="summary zone-summary" aria-label="Метрики выбранной недели">
+  <div><span>Открытая вода</span><strong>{{ (result.selected.water_ha if result.selected else none)|number(' га') }}</strong></div>
+  <div><span>Изменение за неделю</span><strong>{{ (result.change.delta_ha if result.change.ok else none)|delta(' га') }}</strong></div>
+  <div><span>Покрытие недели</span><strong>{{ (result.selected.coverage*100 if result.selected else none)|number('%') }}</strong></div>
+</section>
+<div class="detail-grid">
+  <section class="surface imagery" aria-labelledby="image-title">
+    <div class="section-head padded">
+      <div><h2 id="image-title">Спутниковые снимки</h2><p id="shot-caption">
+        {% if frame %}{{ ('Кадр за выбранную неделю' if frame.week == week else 'Доступный кадр за другую неделю') }} · {{ frame.days[-1]|shortdate }}
+        {% else %}Готового кадра пока нет.{% endif %}
+      </p></div>
+      {% if latest and latest.week != week %}<a class="button" href="{{ url_for('zone_page', zone_id=zone.id, week=latest.week) }}">Неделя последнего снимка</a>{% endif %}
+    </div>
+    {% if frame and (prefer_preview or (result.selected and result.selected.days and frame.week == week)) %}
+    <div class="image-tools" role="group" aria-label="Слой снимка">
+      {% if prefer_preview %}
+      <button type="button" data-image-mode="catalog" aria-pressed="true">Обзорный снимок</button>
+      <button type="button" data-image-mode="now" aria-pressed="false">Учтённые пиксели</button>
+      {% else %}
+      <button type="button" data-image-mode="now" aria-pressed="true">Снимок</button>
+      {% if result.previous and result.previous.days %}<button type="button" data-image-mode="before" aria-pressed="false">Предыдущая неделя</button>{% endif %}
+      <button type="button" data-image-mode="water" aria-pressed="false">Вода</button>
+      {% if result.previous and result.previous.days %}<button type="button" data-image-mode="difference" aria-pressed="false">Изменения</button>{% endif %}
+      {% endif %}
+    </div>
+    {% endif %}
+    <figure class="image-stage">
+      <img id="zone-image"{% if frame and not prefer_preview %} src="{{ url_for('products', reference=frame.rgb) }}"{% else %} hidden{% endif %} alt="Спутниковый снимок зоны {{ zone.name }}">
+      <img id="zone-overlay" alt="" hidden>
+      <figcaption id="image-message"{% if frame and not prefer_preview %} hidden{% endif %}>Поиск обзорного кадра Sentinel‑2…</figcaption>
+    </figure>
+    <div class="image-foot"><a id="open-image"{% if frame and not prefer_preview %} href="{{ url_for('products', reference=frame.rgb) }}"{% else %} hidden{% endif %} target="_blank" rel="noopener">Открыть снимок ↗</a><span id="image-source">Copernicus Sentinel‑2</span></div>
+  </section>
+  <section class="surface padded zone-settings">
+    <div class="section-head"><h2>Зона</h2><button class="button" type="button" data-edit-zone>Изменить</button></div>
+    <dl class="facts">
+      <div><dt>Мониторинг</dt><dd>{{ 'Активен' if zone.enabled else 'На паузе' }}</dd></div>
+      <div><dt>Показ в сводке</dt><dd>{{ 'Видна' if zone.visible else 'Скрыта' }}</dd></div>
+      <div><dt>Площадь зоны</dt><dd>{{ zone.area|number(' км²') }}</dd></div>
+      <div><dt>Площадь сравнения</dt><dd>{{ result.change.common_ha|default(none)|number(' га') }}</dd></div>
+    </dl>
+    {% if not result.change.ok %}<p class="status-line">{{ result.change.reason }}</p>{% endif %}
+    {% if result.selected and result.selected.partial %}<p class="status-line">Неполная неделя.</p>{% endif %}
+    {% if zone.kind == 'marine' %}<p class="status-line">Фаза прилива не учтена.</p>{% endif %}
+    <div class="zone-actions">
+      <button class="button" type="button" data-toggle-zone="enabled">{{ 'Пауза мониторинга' if zone.enabled else 'Возобновить мониторинг' }}</button>
+      <button class="button" type="button" data-toggle-zone="visible">{{ 'Скрыть из сводки' if zone.visible else 'Вернуть в сводку' }}</button>
+    </div>
+    <p id="zone-feedback" class="feedback" role="status" hidden></p>
+    <div class="download-list"><a href="{{ url_for('export', zone_id=zone.id) }}">Скачать CSV</a>{% if frame and frame.mask %}<a href="{{ url_for('products', reference=frame.mask) }}" download>Маска GeoTIFF</a>{% endif %}</div>
+  </section>
+</div>
+<div class="detail-grid lower">
+  <section class="surface padded chart-surface">
+    <div class="section-head"><div><h2>Динамика воды</h2><p>Площадь по неделям</p></div></div>
+    <canvas class="chart" id="zone-chart" role="img" aria-label="График площади воды по неделям"></canvas>
+    <div class="chart-caption" id="zone-chart-caption" aria-live="polite"></div>
+  </section>
+  <section class="surface"><div class="padded section-head"><h2>Расположение</h2><a href="{{ url_for('map_page', week=week) }}">Все зоны ↗</a></div><div id="zone-map" class="map" aria-label="Границы зоны наблюдения"></div></section>
+</div>
+{% if result.alerts %}
+<section class="surface padded lower">
+  <div class="section-head"><h2>Участки для проверки</h2><a href="{{ url_for('export_signals', zone_id=zone.id, week=week) }}">Скачать GeoJSON</a></div>
+  <ul class="link-list">
+  {% for item in result.alerts %}
+    <li><a href="{{ url_for('zone_page', zone_id=zone.id, week=week, signal=loop.index) }}"><strong>{{ item.area_ha|number(' га') }}</strong><small>{{ '%.5f'|format(item.point[0]) }}, {{ '%.5f'|format(item.point[1]) }}</small></a></li>
+  {% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock %}
+{% block data %}
+<script id="zone-data" type="application/json">{{ {'zone': zone, 'frame': frame, 'previous': result.previous, 'alerts': result.alerts, 'signal': selected_signal, 'prefer_preview': prefer_preview}|tojson }}</script>
+{% endblock %}

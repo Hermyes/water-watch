@@ -7,9 +7,12 @@ from pathlib import Path
 from uuid import uuid4
 
 from flask import Flask, Response, abort, jsonify, render_template, request, send_file
+from rasterio.errors import RasterioError
+from requests import RequestException
 
 from . import store, weekly
 from .config import ARCHIVE_START, COVERAGE, DATA, STANDARD_KM2, data_file, monday, now
+from .preview import catalog_preview
 
 app = Flask(__name__)
 app.config["MAX_CONTENT_LENGTH"] = 64 * 1024
@@ -73,6 +76,65 @@ def selected_data(conn, zone, week):
             "error": job["error"] if job else None, "running": bool(job and job["token"])}
 
 
+MONTHS = ("янв.", "фев.", "мар.", "апр.", "мая", "июня", "июля", "авг.", "сент.", "окт.", "нояб.", "дек.")
+
+
+@app.template_filter("shortdate")
+def short_date(value):
+    if not value:
+        return "—"
+    day = value if isinstance(value, date) else date.fromisoformat(value[:10])
+    return f"{day.day} {MONTHS[day.month-1]} {day.year}"
+
+
+@app.template_filter("number")
+def number(value, suffix=""):
+    return "—" if value is None else f"{value:,.1f}".replace(",", " ").replace(".", ",") + suffix
+
+
+@app.template_filter("delta")
+def delta(value, suffix=""):
+    if value is None:
+        return "—"
+    sign = "−" if value < 0 else "+" if value > 0 else ""
+    return sign + number(abs(value), suffix)
+
+
+def selected_week(conn, zone_id=None):
+    if request.args.get("week"):
+        return decode_week()
+    frame = store.last_frame(conn, zone_id)
+    return date.fromisoformat(frame["week"]) if frame else monday(now().date())
+
+
+def page_context(section, week, zone=None, **extra):
+    today = now().date()
+    return {
+        "section": section, "week": str(week), "week_end": week + timedelta(days=6),
+        "current": str(monday(today)), "previous": str(week-timedelta(weeks=1)),
+        "next": str(week+timedelta(weeks=1)), "zone": zone,
+        "settings": {"week": str(week), "today": str(today), "currentWeek": str(monday(today)),
+                     "earliest": str(ARCHIVE_START), "standard": STANDARD_KM2},
+        **extra,
+    }
+
+
+def overview_rows(conn, week):
+    results = []
+    for item in conn.execute("SELECT * FROM zones ORDER BY id"):
+        zone = store.zone_dict(item)
+        measurement = selected_data(conn, zone, week)
+        measurement["alert_count"] = len(measurement["alerts"])
+        results.append(zone | measurement | {
+            "frame": store.last_frame(conn, zone["id"], week) or store.last_frame(conn, zone["id"]),
+        })
+    return results
+
+
+def public_rows(conn, week):
+    return [zone for zone in overview_rows(conn, week) if zone["visible"]]
+
+
 def body():
     if not request.is_json:
         abort(415)
@@ -84,28 +146,62 @@ def body():
 
 @app.get("/")
 def index():
-    return render_template("index.html", settings={
-        "currentWeek": str(monday(now().date())), "today": str(now().date()),
-        "earliest": str(ARCHIVE_START), "standard": STANDARD_KM2,
-    })
+    with store.db() as conn:
+        week = selected_week(conn)
+        zones = overview_rows(conn, week)
+    return render_template("index.html", **page_context("index", week, zones=zones))
+
+
+@app.get("/map")
+def map_page():
+    with store.db() as conn:
+        week = selected_week(conn)
+        zones = public_rows(conn, week)
+    return render_template("map.html", **page_context("map_page", week, zones=zones))
+
+
+@app.get("/compare")
+def compare_page():
+    with store.db() as conn:
+        week = selected_week(conn)
+        zones = public_rows(conn, week)
+    requested = request.args.getlist("zone", type=int)
+    chosen = [zone for zone in zones if zone["id"] in requested][:3] if requested else zones[:2]
+    return render_template("compare.html", **page_context("compare_page", week, zones=zones, chosen=chosen))
+
+
+@app.get("/signals")
+def signal_page():
+    with store.db() as conn:
+        week = selected_week(conn)
+        zones = public_rows(conn, week)
+    signals = [(zone, i, item) for zone in zones for i, item in enumerate(zone["alerts"], 1)]
+    signals.sort(key=lambda row: -row[2]["area_ha"])
+    return render_template("signals.html", **page_context("signal_page", week, signals=signals))
+
+
+@app.get("/zones/<int:zone_id>")
+def zone_page(zone_id):
+    with store.db() as conn:
+        zone = find_zone(conn, zone_id)
+        week = selected_week(conn, zone_id)
+        result = selected_data(conn, zone, week)
+        latest = store.last_frame(conn, zone_id)
+        image = result["selected"]
+        if not image or not image.get("days") or not image.get("rgb") or not data_file(image["rgb"]).is_file():
+            image = store.last_frame(conn, zone_id, week) or latest
+    return render_template("zone.html", **page_context(
+        "zone_page", week, zone=zone, result=result, frame=image, latest=latest,
+        selected_signal=request.args.get("signal", 0, type=int),
+        prefer_preview=not image or image["coverage"] < COVERAGE,
+    ))
 
 
 @app.get("/api/overview")
 def overview():
     with store.db() as conn:
-        dates = conn.execute("""
-            SELECT max(r.week) FROM results r JOIN zones z ON z.id=r.zone AND z.revision=r.revision
-            WHERE z.visible=1
-        """).fetchone()
-        week = decode_week() if request.args.get("week") else (
-            date.fromisoformat(dates[0]) if dates[0] else monday(now().date())
-        )
-        rows = [store.zone_dict(row) for row in conn.execute("SELECT * FROM zones ORDER BY id")]
-        results = []
-        for zone in rows:
-            row = selected_data(conn, zone, week)
-            row["alert_count"] = len(row.pop("alerts"))
-            results.append(zone | row)
+        week = selected_week(conn)
+        results = overview_rows(conn, week)
     today = now().date()
     return jsonify(week=str(week), zones=results, current_week=str(monday(today)), today=str(today))
 
@@ -158,6 +254,34 @@ def details(zone_id):
     payload = [value for key, value in values.items() if key >= str(start)]
     return jsonify(zone=zone, points=points, trend=trend(json.dumps(payload, sort_keys=True)),
                    last_year=last_year, **result)
+
+
+@lru_cache(maxsize=32)
+def lookup_preview(bbox, day, _hour):
+    return catalog_preview(list(bbox), day)
+
+
+@app.get("/api/zones/<int:zone_id>/preview")
+def preview_image(zone_id):
+    week = decode_week()
+    before = request.args.get("before")
+    with store.db() as conn:
+        zone = find_zone(conn, zone_id)
+    instant = now()
+    try:
+        end = min(week+timedelta(days=6), instant.date())
+        if before:
+            end = min(end, date.fromisoformat(before))
+        preview = lookup_preview(tuple(zone["bbox"]), end,
+                                 instant.replace(minute=0, second=0, microsecond=0))
+    except (RequestException, OSError, RasterioError, ValueError):
+        app.logger.exception("Ошибка обзорного снимка зоны %s", zone_id)
+        return jsonify(error="Каталог снимков временно недоступен."), 503
+    if preview is None:
+        return jsonify(error="В каталоге нет обзорного кадра за выбранный период."), 404
+    day, contents = preview
+    return Response(contents, mimetype="image/png",
+                    headers={"X-Observation-Day": day, "Cache-Control": "public, max-age=900"})
 
 
 @app.get("/api/zones/<int:zone_id>/difference.png")
