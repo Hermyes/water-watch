@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f8fc">
+  <title>Гидромонитор · Спутниковые наблюдения</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='vendor/leaflet.js') }}"></script>
+  <script defer src="{{ url_for('static', filename='dashboard.js') }}"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span><span>Гидромонитор<small>Открытая вода</small></span></a>
+    <nav aria-label="Навигация">
+      <a href="#overview" aria-current="location"><span class="nav-icon tiles" aria-hidden="true"></span>Обзор зон</a>
+      <a href="#map-panel"><span class="nav-icon geographic" aria-hidden="true"></span>Карта</a>
+      <a href="#comparison-panel"><span class="nav-icon trend-icon" aria-hidden="true"></span>Сравнение</a>
+      <a href="#alerts-panel"><span class="nav-icon bell" aria-hidden="true"></span>Сигналы</a>
+    </nav>
+    <div class="sidebar-source"><span class="source-dot"></span><span>Copernicus Sentinel‑2<small>Оптические наблюдения</small></span></div>
+  </aside>
+  <main id="overview">
+    <header class="topbar">
+      <div>
+        <h1>Обзор зон</h1>
+        <p>Площадь открытой воды и изменения по неделям</p>
+      </div>
+      <div class="toolbar">
+        <div class="week-control">
+          <button type="button" class="arrow" id="prev-week" aria-label="Предыдущая неделя">‹</button>
+          <label class="week-date"><span id="week-label">Неделя</span><input id="week-picker" type="date" aria-label="Перейти к дате"></label>
+          <button type="button" class="arrow" id="next-week" aria-label="Следующая неделя">›</button>
+        </div>
+        <button type="button" class="primary" id="new-zone"><span aria-hidden="true">+</span> Добавить зону</button>
+      </div>
+    </header>
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section class="summary" aria-label="Сводные показатели">
+      <div class="metric"><span class="metric-icon zones-icon" aria-hidden="true">▦</span><div><span>Зон в сводке</span><strong id="total-zones">—</strong></div></div>
+      <div class="metric"><span class="metric-icon ready-icon" aria-hidden="true">↗</span><div><span>Сопоставимых зон</span><strong id="ready-zones">—</strong></div></div>
+      <div class="metric"><span class="metric-icon alert-icon" aria-hidden="true">!</span><div><span>Сигналов за неделю</span><strong id="total-alerts">—</strong></div></div>
+    </section>
+    <div class="main-grid">
+      <section class="panel roster" aria-labelledby="zone-list-title">
+        <div class="panel-head"><div><h2 id="zone-list-title">Зоны наблюдения</h2><p id="list-context"></p></div></div>
+        <div class="segments" role="group" aria-label="Фильтр зон" id="filters">
+          <button type="button" data-filter="visible" aria-pressed="true">Все</button>
+          <button type="button" data-filter="alert" aria-pressed="false">Сигналы</button>
+          <button type="button" data-filter="hidden" aria-pressed="false">Скрытые</button>
+        </div>
+        <div id="zone-list" class="zone-list"></div>
+      </section>
+      <section class="panel map-panel" id="map-panel" aria-labelledby="map-title">
+        <div class="panel-head"><div><h2 id="map-title">Карта наблюдений</h2><p id="map-subtitle"></p></div>
+          <div class="segments layers" id="layers" role="group" aria-label="Слой карты">
+            <button type="button" data-layer="scene" aria-pressed="true">Снимок</button>
+            <button type="button" data-layer="before" aria-pressed="false">До</button>
+            <button type="button" data-layer="water" aria-pressed="false">Вода</button>
+            <button type="button" data-layer="change" aria-pressed="false">Изменения</button>
+          </div>
+        </div>
+        <div class="map-wrap"><div id="map" aria-label="Карта зоны наблюдения"></div><span class="map-label" id="map-stamp" hidden></span></div>
+        <div class="map-caption"><span id="map-caption">Выберите зону для просмотра</span><button type="button" id="fit-map" class="text-button">К границам зоны</button></div>
+      </section>
+    </div>
+    <div class="secondary-grid">
+      <section class="panel charts" id="comparison-panel" aria-labelledby="chart-title">
+        <div class="panel-head"><div><h2 id="chart-title">Динамика воды</h2><p id="chart-subtitle">Площадь по неделям</p></div>
+          <button type="button" class="secondary" id="compare-button">Сравнить зоны</button>
+        </div>
+        <div id="compare-options" class="compare-options" hidden></div>
+        <canvas id="chart" role="img" aria-label="График площади воды по неделям"></canvas>
+        <div id="chart-legend" class="chart-legend"></div>
+        <p id="chart-note" class="chart-note"></p>
+      </section>
+      <section class="panel detail" id="zone-detail" aria-labelledby="detail-title">
+        <div class="panel-head"><div><h2 id="detail-title">Параметры зоны</h2><p id="detail-subtitle"></p></div><button type="button" class="text-button" id="edit-zone" hidden>Изменить</button></div>
+        <dl id="detail-metrics"></dl>
+        <div class="detail-controls">
+          <button type="button" class="secondary" id="pause-zone" hidden></button>
+          <button type="button" class="secondary" id="hide-zone" hidden></button>
+        </div>
+        <div class="exports">
+          <a id="download-csv" class="text-button" hidden>Скачать CSV</a>
+          <a id="download-mask" class="text-button" hidden>Маска GeoTIFF</a>
+        </div>
+      </section>
+    </div>
+    <section id="alerts-panel" class="panel signals" aria-labelledby="alert-title">
+      <div class="panel-head"><div><h2 id="alert-title">Сигналы для проверки</h2><p>Участки устойчивого отступления воды</p></div><a id="download-signals" class="text-button" hidden>Скачать GeoJSON</a></div>
+      <div id="signal-list"></div>
+    </section>
+    <footer>Гидромонитор <span>Sentinel‑2 · открытая поверхность воды</span></footer>
+  </main>
+  <dialog id="zone-dialog">
+    <form id="zone-form">
+      <div class="dialog-head"><div><h2 id="dialog-title">Новая зона</h2><p>Задайте границы и дату начала наблюдений.</p></div><button type="button" class="secondary close" id="close-dialog" aria-label="Закрыть">×</button></div>
+      <div class="form-grid">
+        <label>Название<input name="name" maxlength="80" placeholder="Например, озеро Балхаш" required></label>
+        <label>Наблюдать с<input name="start_date" type="date" required></label>
+        <label>Тип водоёма<select name="kind"><option value="inland">Озеро, река или водохранилище</option><option value="marine">Морское побережье</option></select></label>
+      </div>
+      <div class="map-editor"><div id="editor-map" aria-label="Карта для выбора прямоугольной зоны"></div><button type="button" class="secondary" id="draw-zone" aria-pressed="false">Нарисовать прямоугольник</button></div>
+      <details class="coordinate-details" id="coordinates"><summary>Ввести координаты вручную</summary><div class="coordinate-grid">
+        <label>Запад<input name="west" type="number" step="any"></label><label>Юг<input name="south" type="number" step="any"></label><label>Восток<input name="east" type="number" step="any"></label><label>Север<input name="north" type="number" step="any"></label>
+      </div></details>
+      <div class="dialog-actions"><span id="area-hint">Укажите область на карте.</span><button class="primary" type="submit" id="save-zone">Сохранить зону</button></div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+    </form>
+  </dialog>
+  <script id="settings" type="application/json">{{ settings|tojson }}</script>
+</body>
+</html>

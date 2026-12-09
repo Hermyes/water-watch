@@ -1,0 +1,45 @@
+{
+  "balkhash": {
+    "coverage": 0.0,
+    "water_ha": null,
+    "visible_pixels": 0,
+    "zone_pixels": 25896,
+    "days": [],
+    "scenes": [],
+    "candidates": 2,
+    "version": "1:efb6f636",
+    "week": "2026-12-07",
+    "partial": true,
+    "detected_at": "2026-12-09T17:38:38.017122+00:00",
+    "processed_at": "2026-12-09T17:38:57.613565+00:00",
+    "missing_assets": 0
+  },
+  "dubai_creek": {
+    "coverage": 0.9975903614457832,
+    "water_ha": 0.65,
+    "visible_pixels": 19872,
+    "zone_pixels": 19920,
+    "days": [
+      "2026-12-08"
+    ],
+    "scenes": [
+      {
+        "id": "S2B_T40RCP_20261208T065315_L2A",
+        "time": "2026-12-08T07:02:29.374000Z",
+        "created": "2026-12-08T10:08:46.263Z"
+      },
+      {
+        "id": "S2B_T40RCN_20261208T065315_L2A",
+        "time": "2026-12-08T07:02:43.923000Z",
+        "created": "2026-12-08T10:08:19.909Z"
+      }
+    ],
+    "candidates": 2,
+    "version": "1:efb6f636",
+    "week": "2026-12-07",
+    "partial": true,
+    "detected_at": "2026-12-09T17:40:50.633777+00:00",
+    "processed_at": "2026-12-09T17:41:40.118630+00:00",
+    "missing_assets": 0
+  }
+}

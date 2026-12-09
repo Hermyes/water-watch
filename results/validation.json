@@ -1,0 +1,905 @@
+{
+  "dataset_revision": "4b21c17e86f2ea67fbb927817e194631d05b51c9",
+  "model_revision": "efb6f636480188f48779b41f2a94bb941fd7b900",
+  "model_sha256": "fb8ae300b8b8e929fa764d72ac476a419e8eb9f121e52cce6c0c8816a48d487e",
+  "device": "cpu",
+  "scenes": 31,
+  "scores": {
+    "model": {
+      "tp": 5465058,
+      "fp": 114310,
+      "fn": 98403,
+      "tn": 21494433,
+      "pixels": 27172204,
+      "iou": 0.96254,
+      "precision": 0.97951,
+      "recall": 0.98231,
+      "f1": 0.98091
+    },
+    "mndwi": {
+      "tp": 4857658,
+      "fp": 272033,
+      "fn": 705803,
+      "tn": 21336710,
+      "pixels": 27172204,
+      "iou": 0.83243,
+      "precision": 0.94697,
+      "recall": 0.87314,
+      "f1": 0.90855
+    }
+  },
+  "inference_seconds": {
+    "p50": 8.001,
+    "p90": 13.915
+  },
+  "results": [
+    {
+      "source": "val_scene/S2A_L2A_20190318_N0211_R061_6Bands_S1.tif",
+      "label": "val_truth/S2A_L2A_20190318_N0211_R061_S1_Truth.tif",
+      "seconds": 3.972,
+      "model": {
+        "tp": 37504,
+        "fp": 3938,
+        "fn": 6292,
+        "tn": 477804,
+        "pixels": 525538,
+        "iou": 0.78569,
+        "precision": 0.90498,
+        "recall": 0.85633,
+        "f1": 0.87998
+      },
+      "mndwi": {
+        "tp": 38974,
+        "fp": 4856,
+        "fn": 4822,
+        "tn": 476886,
+        "pixels": 525538,
+        "iou": 0.80108,
+        "precision": 0.88921,
+        "recall": 0.8899,
+        "f1": 0.88955
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190318_N0211_R061_6Bands_S2.tif",
+      "label": "val_truth/S2A_L2A_20190318_N0211_R061_S2_Truth.tif",
+      "seconds": 4.014,
+      "model": {
+        "tp": 33527,
+        "fp": 1735,
+        "fn": 5797,
+        "tn": 499301,
+        "pixels": 540360,
+        "iou": 0.81656,
+        "precision": 0.9508,
+        "recall": 0.85258,
+        "f1": 0.89902
+      },
+      "mndwi": {
+        "tp": 34282,
+        "fp": 4169,
+        "fn": 5042,
+        "tn": 496867,
+        "pixels": 540360,
+        "iou": 0.78822,
+        "precision": 0.89158,
+        "recall": 0.87178,
+        "f1": 0.88157
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190318_N0211_R061_6Bands_S3.tif",
+      "label": "val_truth/S2A_L2A_20190318_N0211_R061_S3_Truth.tif",
+      "seconds": 8.3,
+      "model": {
+        "tp": 65696,
+        "fp": 4892,
+        "fn": 5304,
+        "tn": 688726,
+        "pixels": 764618,
+        "iou": 0.86565,
+        "precision": 0.9307,
+        "recall": 0.9253,
+        "f1": 0.92799
+      },
+      "mndwi": {
+        "tp": 64350,
+        "fp": 3830,
+        "fn": 6650,
+        "tn": 689788,
+        "pixels": 764618,
+        "iou": 0.85995,
+        "precision": 0.94383,
+        "recall": 0.90634,
+        "f1": 0.9247
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190426_N0211_R053_6Bands_S1.tif",
+      "label": "val_truth/S2A_L2A_20190426_N0211_R053_S1_Truth.tif",
+      "seconds": 3.762,
+      "model": {
+        "tp": 117627,
+        "fp": 437,
+        "fn": 756,
+        "tn": 277355,
+        "pixels": 396175,
+        "iou": 0.98996,
+        "precision": 0.9963,
+        "recall": 0.99361,
+        "f1": 0.99495
+      },
+      "mndwi": {
+        "tp": 118135,
+        "fp": 8106,
+        "fn": 248,
+        "tn": 269686,
+        "pixels": 396175,
+        "iou": 0.93395,
+        "precision": 0.93579,
+        "recall": 0.99791,
+        "f1": 0.96585
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190426_N0211_R053_6Bands_S2.tif",
+      "label": "val_truth/S2A_L2A_20190426_N0211_R053_S2_Truth.tif",
+      "seconds": 8.412,
+      "model": {
+        "tp": 223864,
+        "fp": 1769,
+        "fn": 2135,
+        "tn": 663942,
+        "pixels": 891710,
+        "iou": 0.98286,
+        "precision": 0.99216,
+        "recall": 0.99055,
+        "f1": 0.99136
+      },
+      "mndwi": {
+        "tp": 219172,
+        "fp": 12362,
+        "fn": 6827,
+        "tn": 653349,
+        "pixels": 891710,
+        "iou": 0.9195,
+        "precision": 0.94661,
+        "recall": 0.96979,
+        "f1": 0.95806
+      },
+      "excluded": 4
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190426_N0211_R053_6Bands_S3.tif",
+      "label": "val_truth/S2A_L2A_20190426_N0211_R053_S3_Truth.tif",
+      "seconds": 5.898,
+      "model": {
+        "tp": 53807,
+        "fp": 566,
+        "fn": 483,
+        "tn": 570944,
+        "pixels": 625800,
+        "iou": 0.98088,
+        "precision": 0.98959,
+        "recall": 0.9911,
+        "f1": 0.99035
+      },
+      "mndwi": {
+        "tp": 52821,
+        "fp": 4683,
+        "fn": 1469,
+        "tn": 566827,
+        "pixels": 625800,
+        "iou": 0.89568,
+        "precision": 0.91856,
+        "recall": 0.97294,
+        "f1": 0.94497
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190429_N0211_R096_6Bands_S1.tif",
+      "label": "val_truth/S2A_L2A_20190429_N0211_R096_S1_Truth.tif",
+      "seconds": 7.862,
+      "model": {
+        "tp": 140330,
+        "fp": 2523,
+        "fn": 9189,
+        "tn": 745218,
+        "pixels": 897260,
+        "iou": 0.92297,
+        "precision": 0.98234,
+        "recall": 0.93854,
+        "f1": 0.95994
+      },
+      "mndwi": {
+        "tp": 134541,
+        "fp": 13297,
+        "fn": 14978,
+        "tn": 734444,
+        "pixels": 897260,
+        "iou": 0.82634,
+        "precision": 0.91006,
+        "recall": 0.89983,
+        "f1": 0.90491
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190429_N0211_R096_6Bands_S2.tif",
+      "label": "val_truth/S2A_L2A_20190429_N0211_R096_S2_Truth.tif",
+      "seconds": 8.001,
+      "model": {
+        "tp": 84849,
+        "fp": 4142,
+        "fn": 8537,
+        "tn": 654098,
+        "pixels": 751626,
+        "iou": 0.87,
+        "precision": 0.95346,
+        "recall": 0.90858,
+        "f1": 0.93048
+      },
+      "mndwi": {
+        "tp": 83160,
+        "fp": 30091,
+        "fn": 10226,
+        "tn": 628149,
+        "pixels": 751626,
+        "iou": 0.67349,
+        "precision": 0.7343,
+        "recall": 0.8905,
+        "f1": 0.80489
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190429_N0211_R096_6Bands_S3.tif",
+      "label": "val_truth/S2A_L2A_20190429_N0211_R096_S3_Truth.tif",
+      "seconds": 7.626,
+      "model": {
+        "tp": 186081,
+        "fp": 3585,
+        "fn": 9884,
+        "tn": 586643,
+        "pixels": 786193,
+        "iou": 0.9325,
+        "precision": 0.9811,
+        "recall": 0.94956,
+        "f1": 0.96507
+      },
+      "mndwi": {
+        "tp": 188069,
+        "fp": 28322,
+        "fn": 7896,
+        "tn": 561906,
+        "pixels": 786193,
+        "iou": 0.83852,
+        "precision": 0.86912,
+        "recall": 0.95971,
+        "f1": 0.91217
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190508_N0212_R078_6Bands_S1.tif",
+      "label": "val_truth/S2A_L2A_20190508_N0212_R078_S1_Truth.tif",
+      "seconds": 8.121,
+      "model": {
+        "tp": 705184,
+        "fp": 2484,
+        "fn": 1250,
+        "tn": 195174,
+        "pixels": 904092,
+        "iou": 0.99473,
+        "precision": 0.99649,
+        "recall": 0.99823,
+        "f1": 0.99736
+      },
+      "mndwi": {
+        "tp": 691937,
+        "fp": 6424,
+        "fn": 14497,
+        "tn": 191234,
+        "pixels": 904092,
+        "iou": 0.97065,
+        "precision": 0.9908,
+        "recall": 0.97948,
+        "f1": 0.98511
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190508_N0212_R078_6Bands_S2.tif",
+      "label": "val_truth/S2A_L2A_20190508_N0212_R078_S2_Truth.tif",
+      "seconds": 4.019,
+      "model": {
+        "tp": 211297,
+        "fp": 9264,
+        "fn": 3340,
+        "tn": 295731,
+        "pixels": 519632,
+        "iou": 0.94371,
+        "precision": 0.958,
+        "recall": 0.98444,
+        "f1": 0.97104
+      },
+      "mndwi": {
+        "tp": 52294,
+        "fp": 647,
+        "fn": 162343,
+        "tn": 304348,
+        "pixels": 519632,
+        "iou": 0.24291,
+        "precision": 0.98778,
+        "recall": 0.24364,
+        "f1": 0.39087
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190508_N0212_R078_6Bands_S3.tif",
+      "label": "val_truth/S2A_L2A_20190508_N0212_R078_S3_Truth.tif",
+      "seconds": 8.876,
+      "model": {
+        "tp": 37558,
+        "fp": 5359,
+        "fn": 2668,
+        "tn": 504789,
+        "pixels": 550374,
+        "iou": 0.82391,
+        "precision": 0.87513,
+        "recall": 0.93367,
+        "f1": 0.90346
+      },
+      "mndwi": {
+        "tp": 7170,
+        "fp": 85,
+        "fn": 33056,
+        "tn": 510063,
+        "pixels": 550374,
+        "iou": 0.17787,
+        "precision": 0.98828,
+        "recall": 0.17824,
+        "f1": 0.30202
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190518_N0212_R073_6Bands_S1.tif",
+      "label": "val_truth/S2A_L2A_20190518_N0212_R073_S1_Truth.tif",
+      "seconds": 9.392,
+      "model": {
+        "tp": 525565,
+        "fp": 3243,
+        "fn": 934,
+        "tn": 302602,
+        "pixels": 832344,
+        "iou": 0.99212,
+        "precision": 0.99387,
+        "recall": 0.99823,
+        "f1": 0.99604
+      },
+      "mndwi": {
+        "tp": 526123,
+        "fp": 24382,
+        "fn": 376,
+        "tn": 281463,
+        "pixels": 832344,
+        "iou": 0.95506,
+        "precision": 0.95571,
+        "recall": 0.99929,
+        "f1": 0.97701
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190518_N0212_R073_6Bands_S2.tif",
+      "label": "val_truth/S2A_L2A_20190518_N0212_R073_S2_Truth.tif",
+      "seconds": 9.739,
+      "model": {
+        "tp": 296462,
+        "fp": 13202,
+        "fn": 427,
+        "tn": 377427,
+        "pixels": 687518,
+        "iou": 0.95605,
+        "precision": 0.95737,
+        "recall": 0.99856,
+        "f1": 0.97753
+      },
+      "mndwi": {
+        "tp": 296180,
+        "fp": 8608,
+        "fn": 709,
+        "tn": 382021,
+        "pixels": 687518,
+        "iou": 0.9695,
+        "precision": 0.97176,
+        "recall": 0.99761,
+        "f1": 0.98451
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190518_N0212_R073_6Bands_S3.tif",
+      "label": "val_truth/S2A_L2A_20190518_N0212_R073_S3_Truth.tif",
+      "seconds": 5.047,
+      "model": {
+        "tp": 204755,
+        "fp": 5063,
+        "fn": 3071,
+        "tn": 401736,
+        "pixels": 614625,
+        "iou": 0.96179,
+        "precision": 0.97587,
+        "recall": 0.98522,
+        "f1": 0.98052
+      },
+      "mndwi": {
+        "tp": 197235,
+        "fp": 14009,
+        "fn": 10591,
+        "tn": 392790,
+        "pixels": 614625,
+        "iou": 0.88911,
+        "precision": 0.93368,
+        "recall": 0.94904,
+        "f1": 0.9413
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190724_N0213_R033_6Bands_S1.tif",
+      "label": "val_truth/S2A_L2A_20190724_N0213_R033_S1_Truth.tif",
+      "seconds": 12.973,
+      "model": {
+        "tp": 357765,
+        "fp": 406,
+        "fn": 969,
+        "tn": 812666,
+        "pixels": 1171806,
+        "iou": 0.99617,
+        "precision": 0.99887,
+        "recall": 0.9973,
+        "f1": 0.99808
+      },
+      "mndwi": {
+        "tp": 357264,
+        "fp": 1958,
+        "fn": 1470,
+        "tn": 811114,
+        "pixels": 1171806,
+        "iou": 0.9905,
+        "precision": 0.99455,
+        "recall": 0.9959,
+        "f1": 0.99523
+      },
+      "excluded": 4
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190724_N0213_R033_6Bands_S2.tif",
+      "label": "val_truth/S2A_L2A_20190724_N0213_R033_S2_Truth.tif",
+      "seconds": 7.431,
+      "model": {
+        "tp": 241318,
+        "fp": 1373,
+        "fn": 707,
+        "tn": 612096,
+        "pixels": 855494,
+        "iou": 0.99145,
+        "precision": 0.99434,
+        "recall": 0.99708,
+        "f1": 0.99571
+      },
+      "mndwi": {
+        "tp": 240419,
+        "fp": 1408,
+        "fn": 1606,
+        "tn": 612061,
+        "pixels": 855494,
+        "iou": 0.98762,
+        "precision": 0.99418,
+        "recall": 0.99336,
+        "f1": 0.99377
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190724_N0213_R033_6Bands_S3.tif",
+      "label": "val_truth/S2A_L2A_20190724_N0213_R033_S3_Truth.tif",
+      "seconds": 9.825,
+      "model": {
+        "tp": 110433,
+        "fp": 2589,
+        "fn": 1933,
+        "tn": 895613,
+        "pixels": 1010568,
+        "iou": 0.96066,
+        "precision": 0.97709,
+        "recall": 0.9828,
+        "f1": 0.97994
+      },
+      "mndwi": {
+        "tp": 108078,
+        "fp": 8959,
+        "fn": 4288,
+        "tn": 889243,
+        "pixels": 1010568,
+        "iou": 0.89081,
+        "precision": 0.92345,
+        "recall": 0.96184,
+        "f1": 0.94225
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190725_N0213_R054_6Bands_S1.tif",
+      "label": "val_truth/S2A_L2A_20190725_N0213_R054_S1_Truth.tif",
+      "seconds": 3.248,
+      "model": {
+        "tp": 100896,
+        "fp": 458,
+        "fn": 765,
+        "tn": 310167,
+        "pixels": 412286,
+        "iou": 0.98802,
+        "precision": 0.99548,
+        "recall": 0.99247,
+        "f1": 0.99398
+      },
+      "mndwi": {
+        "tp": 99661,
+        "fp": 249,
+        "fn": 2000,
+        "tn": 310376,
+        "pixels": 412286,
+        "iou": 0.97793,
+        "precision": 0.99751,
+        "recall": 0.98033,
+        "f1": 0.98884
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190725_N0213_R054_6Bands_S2.tif",
+      "label": "val_truth/S2A_L2A_20190725_N0213_R054_S2_Truth.tif",
+      "seconds": 3.22,
+      "model": {
+        "tp": 67628,
+        "fp": 2966,
+        "fn": 2036,
+        "tn": 298678,
+        "pixels": 371308,
+        "iou": 0.93113,
+        "precision": 0.95799,
+        "recall": 0.97077,
+        "f1": 0.96434
+      },
+      "mndwi": {
+        "tp": 63289,
+        "fp": 26791,
+        "fn": 6375,
+        "tn": 274853,
+        "pixels": 371308,
+        "iou": 0.65615,
+        "precision": 0.70259,
+        "recall": 0.90849,
+        "f1": 0.79238
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190725_N0213_R054_6Bands_S3.tif",
+      "label": "val_truth/S2A_L2A_20190725_N0213_R054_S3_Truth.tif",
+      "seconds": 3.259,
+      "model": {
+        "tp": 10862,
+        "fp": 761,
+        "fn": 650,
+        "tn": 366869,
+        "pixels": 379142,
+        "iou": 0.88503,
+        "precision": 0.93453,
+        "recall": 0.94354,
+        "f1": 0.93901
+      },
+      "mndwi": {
+        "tp": 10221,
+        "fp": 5628,
+        "fn": 1291,
+        "tn": 362002,
+        "pixels": 379142,
+        "iou": 0.59632,
+        "precision": 0.6449,
+        "recall": 0.88786,
+        "f1": 0.74712
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2A_L2A_20190725_N0213_R054_6Bands_S4.tif",
+      "label": "val_truth/S2A_L2A_20190725_N0213_R054_S4_Truth.tif",
+      "seconds": 3.35,
+      "model": {
+        "tp": 15510,
+        "fp": 1520,
+        "fn": 1225,
+        "tn": 451047,
+        "pixels": 469302,
+        "iou": 0.84963,
+        "precision": 0.91075,
+        "recall": 0.9268,
+        "f1": 0.9187
+      },
+      "mndwi": {
+        "tp": 13144,
+        "fp": 11558,
+        "fn": 3591,
+        "tn": 441009,
+        "pixels": 469302,
+        "iou": 0.46457,
+        "precision": 0.5321,
+        "recall": 0.78542,
+        "f1": 0.63441
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2B_L2A_20190303_N0211_R065_6Bands_S1.tif",
+      "label": "val_truth/S2B_L2A_20190303_N0211_R065_S1_Truth.tif",
+      "seconds": 10.148,
+      "model": {
+        "tp": 229783,
+        "fp": 1611,
+        "fn": 636,
+        "tn": 859319,
+        "pixels": 1091349,
+        "iou": 0.99032,
+        "precision": 0.99304,
+        "recall": 0.99724,
+        "f1": 0.99513
+      },
+      "mndwi": {
+        "tp": 106865,
+        "fp": 9467,
+        "fn": 123554,
+        "tn": 851463,
+        "pixels": 1091349,
+        "iou": 0.44548,
+        "precision": 0.91862,
+        "recall": 0.46379,
+        "f1": 0.61638
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2B_L2A_20190303_N0211_R065_6Bands_S2.tif",
+      "label": "val_truth/S2B_L2A_20190303_N0211_R065_S2_Truth.tif",
+      "seconds": 7.666,
+      "model": {
+        "tp": 39472,
+        "fp": 9442,
+        "fn": 1764,
+        "tn": 851422,
+        "pixels": 902100,
+        "iou": 0.77888,
+        "precision": 0.80697,
+        "recall": 0.95722,
+        "f1": 0.8757
+      },
+      "mndwi": {
+        "tp": 34623,
+        "fp": 3858,
+        "fn": 6613,
+        "tn": 857006,
+        "pixels": 902100,
+        "iou": 0.7678,
+        "precision": 0.89974,
+        "recall": 0.83963,
+        "f1": 0.86865
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2B_L2A_20190303_N0211_R065_6Bands_S3.tif",
+      "label": "val_truth/S2B_L2A_20190303_N0211_R065_S3_Truth.tif",
+      "seconds": 9.858,
+      "model": {
+        "tp": 22335,
+        "fp": 2717,
+        "fn": 1608,
+        "tn": 944068,
+        "pixels": 970728,
+        "iou": 0.83777,
+        "precision": 0.89155,
+        "recall": 0.93284,
+        "f1": 0.91173
+      },
+      "mndwi": {
+        "tp": 19300,
+        "fp": 13147,
+        "fn": 4643,
+        "tn": 933638,
+        "pixels": 970728,
+        "iou": 0.52036,
+        "precision": 0.59482,
+        "recall": 0.80608,
+        "f1": 0.68452
+      },
+      "excluded": 4
+    },
+    {
+      "source": "val_scene/S2B_L2A_20190620_N0212_R047_6Bands_S1.tif",
+      "label": "val_truth/S2B_L2A_20190620_N0212_R047_S1_Truth.tif",
+      "seconds": 16.39,
+      "model": {
+        "tp": 277506,
+        "fp": 1165,
+        "fn": 740,
+        "tn": 1403935,
+        "pixels": 1683346,
+        "iou": 0.99318,
+        "precision": 0.99582,
+        "recall": 0.99734,
+        "f1": 0.99658
+      },
+      "mndwi": {
+        "tp": 268750,
+        "fp": 1719,
+        "fn": 9496,
+        "tn": 1403381,
+        "pixels": 1683346,
+        "iou": 0.95994,
+        "precision": 0.99364,
+        "recall": 0.96587,
+        "f1": 0.97956
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2B_L2A_20190620_N0212_R047_6Bands_S2.tif",
+      "label": "val_truth/S2B_L2A_20190620_N0212_R047_S2_Truth.tif",
+      "seconds": 21.327,
+      "model": {
+        "tp": 205581,
+        "fp": 2156,
+        "fn": 1387,
+        "tn": 1862484,
+        "pixels": 2071608,
+        "iou": 0.98306,
+        "precision": 0.98962,
+        "recall": 0.9933,
+        "f1": 0.99146
+      },
+      "mndwi": {
+        "tp": 182831,
+        "fp": 1139,
+        "fn": 24137,
+        "tn": 1863501,
+        "pixels": 2071608,
+        "iou": 0.87854,
+        "precision": 0.99381,
+        "recall": 0.88338,
+        "f1": 0.93535
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2B_L2A_20190620_N0212_R047_6Bands_S3.tif",
+      "label": "val_truth/S2B_L2A_20190620_N0212_R047_S3_Truth.tif",
+      "seconds": 25.949,
+      "model": {
+        "tp": 80519,
+        "fp": 3733,
+        "fn": 1460,
+        "tn": 2076994,
+        "pixels": 2162706,
+        "iou": 0.93941,
+        "precision": 0.95569,
+        "recall": 0.98219,
+        "f1": 0.96876
+      },
+      "mndwi": {
+        "tp": 27727,
+        "fp": 6685,
+        "fn": 54252,
+        "tn": 2074042,
+        "pixels": 2162706,
+        "iou": 0.31272,
+        "precision": 0.80574,
+        "recall": 0.33822,
+        "f1": 0.47645
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2B_L2A_20191015_N0213_R007_6Bands_S1.tif",
+      "label": "val_truth/S2B_L2A_20191015_N0213_R007_S1_Truth.tif",
+      "seconds": 10.454,
+      "model": {
+        "tp": 95502,
+        "fp": 3285,
+        "fn": 7449,
+        "tn": 959478,
+        "pixels": 1065714,
+        "iou": 0.89896,
+        "precision": 0.96675,
+        "recall": 0.92765,
+        "f1": 0.94679
+      },
+      "mndwi": {
+        "tp": 64030,
+        "fp": 3687,
+        "fn": 38921,
+        "tn": 959076,
+        "pixels": 1065714,
+        "iou": 0.60044,
+        "precision": 0.94555,
+        "recall": 0.62195,
+        "f1": 0.75035
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2B_L2A_20191015_N0213_R007_6Bands_S2.tif",
+      "label": "val_truth/S2B_L2A_20191015_N0213_R007_S2_Truth.tif",
+      "seconds": 7.461,
+      "model": {
+        "tp": 478307,
+        "fp": 3684,
+        "fn": 7415,
+        "tn": 376404,
+        "pixels": 865810,
+        "iou": 0.97732,
+        "precision": 0.99236,
+        "recall": 0.98473,
+        "f1": 0.98853
+      },
+      "mndwi": {
+        "tp": 444833,
+        "fp": 499,
+        "fn": 40889,
+        "tn": 379589,
+        "pixels": 865810,
+        "iou": 0.91488,
+        "precision": 0.99888,
+        "recall": 0.91582,
+        "f1": 0.95555
+      },
+      "excluded": 0
+    },
+    {
+      "source": "val_scene/S2B_L2A_20191015_N0213_R007_6Bands_S3.tif",
+      "label": "val_truth/S2B_L2A_20191015_N0213_R007_S3_Truth.tif",
+      "seconds": 13.915,
+      "model": {
+        "tp": 207535,
+        "fp": 14242,
+        "fn": 7592,
+        "tn": 1171703,
+        "pixels": 1401072,
+        "iou": 0.90481,
+        "precision": 0.93578,
+        "recall": 0.96471,
+        "f1": 0.95003
+      },
+      "mndwi": {
+        "tp": 112180,
+        "fp": 11410,
+        "fn": 102947,
+        "tn": 1174535,
+        "pixels": 1401072,
+        "iou": 0.4952,
+        "precision": 0.90768,
+        "recall": 0.52146,
+        "f1": 0.66238
+      },
+      "excluded": 0
+    }
+  ]
+}

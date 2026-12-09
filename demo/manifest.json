@@ -1,0 +1,362 @@
+{
+  "zones": [
+    {
+      "key": "balkhash",
+      "name": "Балхаш, западный берег",
+      "bbox": [
+        73.63,
+        45.93,
+        73.73,
+        46.0
+      ],
+      "kind": "inland",
+      "start_date": "2025-08-04",
+      "weeks": [
+        {
+          "coverage": 0.9977534386481504,
+          "water_ha": 4360.97,
+          "visible_pixels": 601789,
+          "zone_pixels": 603144,
+          "days": [
+            "2025-08-08"
+          ],
+          "scenes": [
+            {
+              "id": "S2C_T43TCL_20250808T060747_L2A",
+              "time": "2025-08-08T06:16:46.172000Z",
+              "created": "2025-08-08T10:46:59.893Z"
+            }
+          ],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/balkhash/2025-08-04/water.tif",
+          "overlay": "demo/balkhash/2025-08-04/water.png",
+          "rgb": "demo/balkhash/2025-08-04/rgb.png",
+          "week": "2025-08-04",
+          "fingerprint": "4fea4f95d9f5a9f5472b3a1ad943be5e7a0c8856c7198f3d10d4f1587db59d17",
+          "processed_at": "2026-12-09T17:38:54.869804+00:00",
+          "partial": false,
+          "catalog_candidates": 20,
+          "seconds": 28.11
+        },
+        {
+          "coverage": 0.9986255355271709,
+          "water_ha": 4367.12,
+          "visible_pixels": 602315,
+          "zone_pixels": 603144,
+          "days": [
+            "2025-08-13"
+          ],
+          "scenes": [
+            {
+              "id": "S2B_T43TCL_20250813T060701_L2A",
+              "time": "2025-08-13T06:16:30.037000Z",
+              "created": "2025-08-13T09:58:31.631Z"
+            }
+          ],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/balkhash/2025-08-11/water.tif",
+          "overlay": "demo/balkhash/2025-08-11/water.png",
+          "rgb": "demo/balkhash/2025-08-11/rgb.png",
+          "week": "2025-08-11",
+          "fingerprint": "d2f3c99ea5ed0ba1d1854c8bbfa39563e8f3e7b0e52bee6536a52734a4ec917f",
+          "processed_at": "2026-12-09T17:39:29.380217+00:00",
+          "partial": false,
+          "catalog_candidates": 8,
+          "seconds": 34.51
+        },
+        {
+          "coverage": 0.9978860769567467,
+          "water_ha": 4355.32,
+          "visible_pixels": 601869,
+          "zone_pixels": 603144,
+          "days": [
+            "2025-08-20"
+          ],
+          "scenes": [
+            {
+              "id": "S2B_T43TCL_20250820T060139_L2A",
+              "time": "2025-08-20T06:06:33.413000Z",
+              "created": "2025-08-20T10:04:38.918Z"
+            }
+          ],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/balkhash/2025-08-18/water.tif",
+          "overlay": "demo/balkhash/2025-08-18/water.png",
+          "rgb": "demo/balkhash/2025-08-18/rgb.png",
+          "week": "2025-08-18",
+          "fingerprint": "728375c22999755973fe8e08cb7fee166fd5dd3332b171566bc9d4ea1a7d8268",
+          "processed_at": "2026-12-09T17:40:01.209575+00:00",
+          "partial": false,
+          "catalog_candidates": 12,
+          "seconds": 31.83
+        },
+        {
+          "coverage": 0.9982591221996737,
+          "water_ha": 4364.28,
+          "visible_pixels": 602094,
+          "zone_pixels": 603144,
+          "days": [
+            "2025-08-28"
+          ],
+          "scenes": [
+            {
+              "id": "S2C_T43TCL_20250828T061007_L2A",
+              "time": "2025-08-28T06:16:46.896000Z",
+              "created": "2025-08-28T11:32:51.277Z"
+            }
+          ],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/balkhash/2025-08-25/water.tif",
+          "overlay": "demo/balkhash/2025-08-25/water.png",
+          "rgb": "demo/balkhash/2025-08-25/rgb.png",
+          "week": "2025-08-25",
+          "fingerprint": "3668a99437c2a5e078ffb8fff18321c4310b32cd9a6a666d05b715e8a4de0a52",
+          "processed_at": "2026-12-09T17:40:31.384230+00:00",
+          "partial": false,
+          "catalog_candidates": 20,
+          "seconds": 30.17
+        }
+      ]
+    },
+    {
+      "key": "syr-darya",
+      "name": "Дельта Сырдарьи",
+      "bbox": [
+        60.84,
+        46.13,
+        60.92,
+        46.19
+      ],
+      "kind": "inland",
+      "start_date": "2025-08-04",
+      "weeks": [
+        {
+          "coverage": 0.9907597635665127,
+          "water_ha": 2304.89,
+          "visible_pixels": 407981,
+          "zone_pixels": 411786,
+          "days": [
+            "2025-08-05"
+          ],
+          "scenes": [
+            {
+              "id": "S2A_T41TLM_20250805T070320_L2A",
+              "time": "2025-08-05T07:06:48.674000Z",
+              "created": "2025-08-05T11:25:14.036Z"
+            }
+          ],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/syr-darya/2025-08-04/water.tif",
+          "overlay": "demo/syr-darya/2025-08-04/water.png",
+          "rgb": "demo/syr-darya/2025-08-04/rgb.png",
+          "week": "2025-08-04",
+          "fingerprint": "84e54824fbb9fb6d553868f5bed3ecbe555de17f523950fadf0803522b4a7e6f",
+          "processed_at": "2026-12-09T17:38:55.635891+00:00",
+          "partial": false,
+          "catalog_candidates": 6,
+          "seconds": 28.88
+        },
+        {
+          "coverage": 0.9915368662363461,
+          "water_ha": 2312.2,
+          "visible_pixels": 408301,
+          "zone_pixels": 411786,
+          "days": [
+            "2025-08-12"
+          ],
+          "scenes": [
+            {
+              "id": "S2A_T41TLM_20250812T065317_L2A",
+              "time": "2025-08-12T06:56:49.309000Z",
+              "created": "2025-08-12T11:06:39.309Z"
+            }
+          ],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/syr-darya/2025-08-11/water.tif",
+          "overlay": "demo/syr-darya/2025-08-11/water.png",
+          "rgb": "demo/syr-darya/2025-08-11/rgb.png",
+          "week": "2025-08-11",
+          "fingerprint": "44f6cbe8b55289c2c830d63bfb88ebe4cf135e0842a2fa702e1edac31dcf1c90",
+          "processed_at": "2026-12-09T17:39:21.536991+00:00",
+          "partial": false,
+          "catalog_candidates": 6,
+          "seconds": 25.9
+        },
+        {
+          "coverage": 0.9908520445085555,
+          "water_ha": 2270.95,
+          "visible_pixels": 408019,
+          "zone_pixels": 411786,
+          "days": [
+            "2025-08-20"
+          ],
+          "scenes": [
+            {
+              "id": "S2C_T41TLM_20250820T065636_L2A",
+              "time": "2025-08-20T06:56:55.731000Z",
+              "created": "2025-08-20T13:45:27.518Z"
+            }
+          ],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/syr-darya/2025-08-18/water.tif",
+          "overlay": "demo/syr-darya/2025-08-18/water.png",
+          "rgb": "demo/syr-darya/2025-08-18/rgb.png",
+          "week": "2025-08-18",
+          "fingerprint": "d02bd5fc64cab65e26d5b4ea58fb30fa4289d80d56101c0f752b3706bbb75247",
+          "processed_at": "2026-12-09T17:39:46.132193+00:00",
+          "partial": false,
+          "catalog_candidates": 6,
+          "seconds": 24.59
+        },
+        {
+          "coverage": 0.9918477073042794,
+          "water_ha": 2254.94,
+          "visible_pixels": 408429,
+          "zone_pixels": 411786,
+          "days": [
+            "2025-08-25"
+          ],
+          "scenes": [
+            {
+              "id": "S2B_T41TLM_20250825T065240_L2A",
+              "time": "2025-08-25T06:56:38.022000Z",
+              "created": "2025-08-25T10:27:04.185Z"
+            }
+          ],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/syr-darya/2025-08-25/water.tif",
+          "overlay": "demo/syr-darya/2025-08-25/water.png",
+          "rgb": "demo/syr-darya/2025-08-25/rgb.png",
+          "week": "2025-08-25",
+          "fingerprint": "ce4271d29ef29b9baf49f02e011edd24373a3de5254c69d2b379899d157b9b54",
+          "processed_at": "2026-12-09T17:40:10.778582+00:00",
+          "partial": false,
+          "catalog_candidates": 6,
+          "seconds": 24.64
+        }
+      ]
+    },
+    {
+      "key": "morecambe",
+      "name": "Залив Моркам",
+      "bbox": [
+        -3.04,
+        54.04,
+        -2.94,
+        54.1
+      ],
+      "kind": "marine",
+      "start_date": "2025-08-04",
+      "weeks": [
+        {
+          "coverage": 0.9880838523386126,
+          "water_ha": 3942.67,
+          "visible_pixels": 431846,
+          "zone_pixels": 437054,
+          "days": [
+            "2025-08-04"
+          ],
+          "scenes": [
+            {
+              "id": "S2C_T30UVE_20250804T113339_L2A",
+              "time": "2025-08-04T11:36:41.730000Z",
+              "created": "2025-08-04T16:46:22.268Z"
+            }
+          ],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/morecambe/2025-08-04/water.tif",
+          "overlay": "demo/morecambe/2025-08-04/water.png",
+          "rgb": "demo/morecambe/2025-08-04/rgb.png",
+          "week": "2025-08-04",
+          "fingerprint": "d4c9452b2f74f5c93ce4504f07a6363b5ce6914f679d2c6ef5df8511bcfb6ac2",
+          "processed_at": "2026-12-09T17:39:41.665269+00:00",
+          "partial": false,
+          "catalog_candidates": 16,
+          "seconds": 74.85
+        },
+        {
+          "coverage": 0.8246646867435146,
+          "water_ha": 2649.02,
+          "visible_pixels": 360423,
+          "zone_pixels": 437054,
+          "days": [
+            "2025-08-16"
+          ],
+          "scenes": [
+            {
+              "id": "S2A_T30UVE_20250816T113530_L2A",
+              "time": "2025-08-16T11:36:34.986000Z",
+              "created": "2025-08-16T18:01:36.589Z"
+            }
+          ],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/morecambe/2025-08-11/water.tif",
+          "overlay": "demo/morecambe/2025-08-11/water.png",
+          "rgb": "demo/morecambe/2025-08-11/rgb.png",
+          "week": "2025-08-11",
+          "fingerprint": "52e1c7a82edaf2f766e5f2f5f5c7bdf076fc9a3ad524de879e22f07f66558339",
+          "processed_at": "2026-12-09T17:40:22.862823+00:00",
+          "partial": false,
+          "catalog_candidates": 20,
+          "seconds": 41.19
+        },
+        {
+          "coverage": 0.0,
+          "water_ha": null,
+          "visible_pixels": 0,
+          "zone_pixels": 437054,
+          "days": [],
+          "scenes": [],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/morecambe/2025-08-18/water.tif",
+          "overlay": "demo/morecambe/2025-08-18/water.png",
+          "rgb": "demo/morecambe/2025-08-18/rgb.png",
+          "week": "2025-08-18",
+          "fingerprint": "b2e046deb23da29be22561454bcc2fea24eabed868ad2110e82da9b176de6d32",
+          "processed_at": "2026-12-09T17:40:25.424408+00:00",
+          "partial": false,
+          "catalog_candidates": 16,
+          "seconds": 2.56
+        },
+        {
+          "coverage": 0.8868652386203993,
+          "water_ha": 3507.69,
+          "visible_pixels": 387608,
+          "zone_pixels": 437054,
+          "days": [
+            "2025-08-29"
+          ],
+          "scenes": [
+            {
+              "id": "S2B_T30UVE_20250829T113318_L2A",
+              "time": "2025-08-29T11:36:22.963000Z",
+              "created": "2025-08-29T13:23:53.119Z"
+            }
+          ],
+          "candidates": 1,
+          "version": "1:efb6f636",
+          "mask": "demo/morecambe/2025-08-25/water.tif",
+          "overlay": "demo/morecambe/2025-08-25/water.png",
+          "rgb": "demo/morecambe/2025-08-25/rgb.png",
+          "week": "2025-08-25",
+          "fingerprint": "50e47f06f02d25a4744ec7e3285daf3bb3a4554b407a282a6d81c88897ebe60e",
+          "processed_at": "2026-12-09T17:41:03.970396+00:00",
+          "partial": false,
+          "catalog_candidates": 16,
+          "seconds": 38.54
+        }
+      ]
+    }
+  ]
+}
