@@ -1,15 +1,19 @@
 {% macro week_control(week, week_end, previous, next, current, earliest) %}
 <div class="week-control" aria-label="Неделя наблюдения">
-  {% if previous >= earliest %}<a class="week-arrow" data-week="{{ previous }}" href="?week={{ previous }}" aria-label="Предыдущая неделя">‹</a>
-  {% else %}<span class="week-arrow disabled" aria-hidden="true">‹</span>{% endif %}
+  {% if previous >= earliest %}<a class="week-arrow" data-week="{{ previous }}" href="?week={{ previous }}" aria-label="Предыдущая неделя"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M8.75 3.25L5 7l3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  {% else %}<span class="week-arrow disabled" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M8.75 3.25L5 7l3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{% endif %}
   <label class="date-control">
     <span>{{ week|shortdate|replace(' ' ~ week[:4], '') }} — {{ week_end|shortdate }}</span>
     <input type="date" data-week-input value="{{ week }}" max="{{ current }}" aria-label="Выбрать неделю">
   </label>
-  {% if next <= current %}<a class="week-arrow" data-week="{{ next }}" href="?week={{ next }}" aria-label="Следующая неделя">›</a>
-  {% else %}<span class="week-arrow disabled" aria-hidden="true">›</span>{% endif %}
+  {% if next <= current %}<a class="week-arrow" data-week="{{ next }}" href="?week={{ next }}" aria-label="Следующая неделя"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5.25 3.25L9 7l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  {% else %}<span class="week-arrow disabled" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M5.25 3.25L9 7l-3.75 3.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>{% endif %}
 </div>
 {% endmacro %}
+
+{% macro chevron_right() -%}
+<svg class="row-arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3.75L10.25 8 6 12.25" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/></svg>
+{%- endmacro %}
 
 {% macro zone_badge(zone) %}
   {% if zone.error %}<span class="badge warning">Задержка</span>

@@ -1,3 +1,5 @@
+// Модальный редактор зоны: рисование прямоугольника на карте, ручной ввод координат и отправка в API.
+
 import { api, box, byId, numbers, openMap, settings } from "./ui.js";
 
 const coordinates = ["west", "south", "east", "north"];
@@ -10,6 +12,7 @@ export function bindEditor(zone = null) {
   const error = byId("form-error");
   let editor, rectangle, anchor, editing;
 
+  // Переключение режима выделения рамки (при рисовании блокируем перетаскивание карты).
   function drawMode(active) {
     drawButton.setAttribute("aria-pressed", String(active));
     drawButton.textContent = active ? "Протяните рамку на карте" : "Нарисовать прямоугольник";
@@ -18,14 +21,16 @@ export function bindEditor(zone = null) {
     else editor.dragging.enable();
   }
 
+  // Перевод координат указателя внутри контейнера в географические широту и долготу.
   function position(event) {
     const { left, top, width, height } = surface.getBoundingClientRect();
     return editor.containerPointToLatLng([
-      Math.min(width, Math.max(0, event.clientX-left)),
-      Math.min(height, Math.max(0, event.clientY-top)),
+      Math.min(width, Math.max(0, event.clientX - left)),
+      Math.min(height, Math.max(0, event.clientY - top)),
     ]);
   }
 
+  // Отрисовка выделенного прямоугольника и расчёт ориентировочной площади в км².
   function updateRectangle(bbox, zoom = false) {
     if (rectangle) editor.removeLayer(rectangle);
     rectangle = null;
@@ -34,14 +39,17 @@ export function bindEditor(zone = null) {
       byId("area-hint").textContent = "Укажите область на карте.";
       return;
     }
-    rectangle = L.rectangle(box(bbox), { color: "#1666df", weight: 2 }).addTo(editor);
+    rectangle = L.rectangle(box(bbox), { color: "#0071e3", weight: 2, fillOpacity: 0.14 }).addTo(editor);
     const radians = (value) => value * Math.PI / 180;
-    const area = 6371.0088**2 * radians(east-west) * (Math.sin(radians(north))-Math.sin(radians(south)));
+    const area = 6371.0088 ** 2 * radians(east - west) * (Math.sin(radians(north)) - Math.sin(radians(south)));
     byId("area-hint").textContent = numbers.format(area) + " км²" + (area > settings.standard ? " · большая зона" : "");
-    if (zoom) editor.fitBounds(box(bbox), { padding: [14, 14], maxZoom: 15 });
+    if (zoom) editor.fitBounds(box(bbox), { padding: [16, 16], maxZoom: 15 });
   }
 
-  const readBbox = () => coordinates.map((key) => form.elements[key].value ? Number(form.elements[key].value) : NaN);
+  const readBbox = () => coordinates.map((key) => {
+    const raw = form.elements[key].value.trim();
+    return raw === "" ? NaN : Number(raw);
+  });
 
   function writeBbox(bbox) {
     coordinates.forEach((key, index) => {
@@ -49,6 +57,7 @@ export function bindEditor(zone = null) {
     });
   }
 
+  // Ленивая инициализация карты внутри диалога и обработка жеста выделения рамки.
   function init() {
     editor = openMap(surface);
     surface.addEventListener("pointerdown", (event) => {
@@ -75,6 +84,7 @@ export function bindEditor(zone = null) {
     for (const key of coordinates) form.elements[key].addEventListener("change", () => updateRectangle(readBbox(), true));
   }
 
+  // Открытие формы для создания новой зоны (item=null) или редактирования текущей.
   function show(item) {
     editing = item;
     form.reset();
@@ -87,7 +97,8 @@ export function bindEditor(zone = null) {
     form.elements.start_date.value = item?.start_date || settings.currentWeek;
     dialog.showModal();
     if (!editor) init();
-    editor.invalidateSize();
+    // Пересчитываем размер карты на следующем кадре, когда диалог уже отрендерен.
+    requestAnimationFrame(() => editor.invalidateSize());
     anchor = null;
     drawMode(false);
     const bbox = item?.bbox || [NaN, NaN, NaN, NaN];
@@ -99,8 +110,20 @@ export function bindEditor(zone = null) {
   document.querySelectorAll("[data-new-zone]").forEach((button) => button.addEventListener("click", () => show(null)));
   document.querySelector("[data-edit-zone]")?.addEventListener("click", () => show(zone));
   document.querySelector("[data-close-editor]").addEventListener("click", () => dialog.close());
+  // Закрываем диалог по клику на затемнённую область вокруг окна.
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+
+  // Отправка данных зоны (POST для новой, PATCH для редактируемой) с предварительной проверкой координат.
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    const bbox = readBbox();
+    if (bbox.some((v) => !Number.isFinite(v))) {
+      error.textContent = "Выделите область на карте или введите все четыре координаты.";
+      error.hidden = false;
+      return;
+    }
     const submit = form.querySelector('button[type="submit"]');
     submit.disabled = true;
     error.hidden = true;
@@ -108,7 +131,7 @@ export function bindEditor(zone = null) {
       const result = await api(editing ? `/api/zones/${editing.id}` : "/api/zones", {
         method: editing ? "PATCH" : "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          name: form.elements.name.value, bbox: readBbox(), start_date: form.elements.start_date.value,
+          name: form.elements.name.value, bbox, start_date: form.elements.start_date.value,
           kind: form.elements.kind.value,
         }),
       });

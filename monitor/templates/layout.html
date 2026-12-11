@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f9fd">
+  <meta name="theme-color" content="#f5f5f7">
   <title>{% block title %}Гидромонитор{% endblock %}</title>
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="{{ url_for('static', filename='vendor/leaflet.css') }}">
@@ -14,13 +14,19 @@
 <body>
   <header class="site-header">
     <div class="shell header-layout">
-      <a class="brand" href="{{ url_for('index') }}"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>Гидромонитор</a>
+      <a class="brand" href="{{ url_for('index') }}">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Гидромонитор</span>
+      </a>
       <nav class="navigation" aria-label="Разделы">
         {% for endpoint, label in [('index', 'Обзор'), ('map_page', 'Карта'), ('compare_page', 'Сравнение'), ('signal_page', 'Сигналы')] %}
         <a href="{{ url_for(endpoint, week=week) }}"{% if section == endpoint %} aria-current="page"{% endif %}>{{ label }}</a>
         {% endfor %}
       </nav>
-      <button class="button primary header-action" type="button" data-new-zone><span aria-hidden="true">+</span> Добавить зону</button>
+      <button class="button primary header-action" type="button" data-new-zone>
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 2.25v9.5M2.25 7h9.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+        <span>Добавить зону</span>
+      </button>
     </div>
   </header>
   <main class="shell content" id="main">

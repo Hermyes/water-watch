@@ -1,3 +1,5 @@
+"""Скрипт воспроизводимой сборки встроенного демонстрационного архива (demo/) по реальным снимкам Sentinel-2."""
+
 import argparse
 import json
 import shutil
@@ -14,12 +16,14 @@ from .worker import blank
 
 
 def write(path, content):
+    """Атомарно записать JSON-файл через временный файл."""
     temporary = path.with_suffix(".tmp")
     temporary.write_text(json.dumps(content, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     temporary.replace(path)
 
 
 def snapshot(areas, path):
+    """Зафиксировать в demo/sources.json подборку наименее облачных дат каталога для каждой демо-зоны."""
     manifest = {}
     with session() as client:
         for zone in areas["zones"]:
@@ -30,6 +34,7 @@ def snapshot(areas, path):
                 for scene in response["scenes"]:
                     by_day[scene["time"][:10]].append(scene)
                 w, s, e, n = zone["bbox"]
+                # Отдаём приоритет датам, где одна плитка полностью покрывает зону, и минимальной облачности.
                 complete = {day: [
                     item for item in scenes if item["bbox"][0] <= w and item["bbox"][1] <= s
                     and item["bbox"][2] >= e and item["bbox"][3] >= n
@@ -48,6 +53,7 @@ def snapshot(areas, path):
 
 
 def compute_zone(zone, weeks, selected, model):
+    """Посчитать все недели одной демонстрационной зоны и скопировать готовые слои в demo/."""
     items = []
     for week in weeks:
         started = time.perf_counter()
@@ -57,6 +63,7 @@ def compute_zone(zone, weeks, selected, model):
         scratch = DATA / "replay" / label
         marker = scratch / "complete.json"
         version = fingerprint(source)
+        # Повторный запуск пропускает недели с неизменившимся отпечатком и готовыми файлами.
         if marker.is_file():
             saved = json.loads(marker.read_text(encoding="utf-8"))
             complete = saved["fingerprint"] == version and all(
@@ -84,6 +91,7 @@ def compute_zone(zone, weeks, selected, model):
 
 
 def main():
+    """Точка входа CLI для пересборки демонстрационного архива demo/manifest.json."""
     parser = argparse.ArgumentParser(description="Воспроизвести реальный спутниковый архив")
     parser.add_argument("--refresh-manifest", action="store_true")
     args = parser.parse_args()

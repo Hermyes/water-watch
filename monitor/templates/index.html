@@ -1,5 +1,5 @@
 {% extends 'layout.html' %}
-{% from 'components.html' import week_control, zone_badge, zone_href %}
+{% from 'components.html' import chevron_right, week_control, zone_badge, zone_href %}
 {% block title %}Обзор зон · Гидромонитор{% endblock %}
 {% block content %}
 <div class="page-head">
@@ -8,10 +8,14 @@
 </div>
 {% set visible = zones|selectattr('visible')|list %}
 {% set matching = visible|selectattr('change.ok')|list %}
+{% set alert_total = visible|sum(attribute='alert_count') %}
 <section class="summary" aria-label="Краткая сводка">
   <div><span>Зон в сводке</span><strong>{{ visible|length }}</strong></div>
   <div><span>Есть недельное сравнение</span><strong>{{ matching|length }}</strong></div>
-  <a href="{{ url_for('signal_page', week=week) }}"><span>Участков для проверки</span><strong>{{ visible|sum(attribute='alert_count') }} <span aria-hidden="true">↗</span></strong></a>
+  <a class="summary-link{% if alert_total %} has-alerts{% endif %}" href="{{ url_for('signal_page', week=week) }}">
+    <span>Участков для проверки</span>
+    <strong>{{ alert_total }} <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M5 11L11 5M6 5h5v5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></strong>
+  </a>
 </section>
 {% set hidden = request.args.get('show') == 'hidden' %}
 <section aria-labelledby="zone-list-heading">
@@ -24,10 +28,11 @@
   </div>
   <div class="zone-list">
     {% for zone in zones if (zone.visible and not hidden) or (not zone.visible and hidden) %}
-    <a class="zone-row" href="{{ zone_href(zone, week) }}" aria-label="Открыть зону {{ zone.name }}">
+    {% set busy = zone.enabled and (zone.running or zone.queued or zone.queue_pending) %}
+    <a class="zone-row" href="{{ zone_href(zone, week) }}" aria-label="Открыть зону {{ zone.name }}" data-zone-id="{{ zone.id }}" data-sequence="{{ zone.selected.sequence if zone.selected else 0 }}" data-active="{{ 1 if busy else 0 }}">
       <div class="zone-thumb">
         {% if zone.frame and zone.frame.coverage >= 0.85 %}
-        <img src="{{ url_for('products', reference=zone.frame.rgb) }}" alt="" loading="lazy" decoding="async">
+        <img src="{{ url_for('products', reference=zone.frame.rgb) }}" alt="" decoding="async">
         {% else %}
         <span aria-hidden="true" class="location-mark"></span>
         {% endif %}
@@ -35,15 +40,21 @@
       <div class="zone-name">
         <h3>{{ zone.name }}</h3>
         {% if zone.frame %}<p>Снимок {{ zone.frame.days[-1]|shortdate }}{% if zone.frame.coverage < 0.85 %} · покрытие {{ (zone.frame.coverage*100)|number('%') }}{% elif not zone.selected or not zone.selected.days %}{% if zone.frame.water_ha is not none %} · {{ zone.frame.water_ha|number(' га') }} на снимке{% endif %}{% endif %}</p>
-        {% else %}<p>Расчётного снимка пока нет</p>{% endif %}
+        {% else %}<p data-row-stage>{{ zone.stage or 'Расчётного снимка пока нет' }}</p>{% endif %}
         {{ zone_badge(zone) }}
+        {% if busy and zone.ml_available %}
+        <div class="row-progress" data-row-progress>
+          <div class="progress-track"><div class="progress-fill" style="width: {{ zone.progress if zone.running else (zone.active_job.progress|round|int if zone.active_job else 4) }}%"></div></div>
+          <span>{{ zone.progress if zone.running else (zone.active_job.progress|round|int if zone.active_job else 0) }}%</span>
+        </div>
+        {% endif %}
       </div>
       <dl class="zone-values">
         <div><dt>Вода</dt><dd>{{ (zone.selected.water_ha if zone.selected else none)|number(' га') }}</dd></div>
-        <div><dt>За неделю</dt><dd class="{% if zone.change.ok and zone.change.delta_ha < 0 %}loss{% endif %}">{{ (zone.change.delta_ha if zone.change.ok else none)|delta(' га') }}</dd></div>
+        <div><dt>За неделю</dt><dd class="{% if zone.change.ok and zone.change.delta_ha < 0 %}loss{% elif zone.change.ok and zone.change.delta_ha > 0 %}gain{% endif %}">{{ (zone.change.delta_ha if zone.change.ok else none)|delta(' га') }}</dd></div>
         <div><dt>Покрытие</dt><dd>{{ (zone.selected.coverage*100 if zone.selected else none)|number('%') }}</dd></div>
       </dl>
-      <span class="row-arrow" aria-hidden="true">→</span>
+      {{ chevron_right() }}
     </a>
     {% else %}
     <div class="empty">{{ 'Скрытых зон нет.' if hidden else 'Добавьте зону, чтобы начать наблюдение.' }}</div>

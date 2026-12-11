@@ -1,5 +1,5 @@
 {% extends 'layout.html' %}
-{% from 'components.html' import week_control %}
+{% from 'components.html' import chevron_right, week_control %}
 {% block title %}Сигналы · Гидромонитор{% endblock %}
 {% block content %}
 <div class="page-head"><div><h1>Сигналы для проверки</h1><p>Участки, где вода отступила на двух последовательных наблюдениях</p></div>
@@ -9,9 +9,9 @@
 {% for zone, index, item in signals %}
   <a class="surface signal-link" href="{{ url_for('zone_page', zone_id=zone.id, week=week, signal=index) }}">
     <div><span class="badge warning">Проверить</span><h2>{{ zone.name }}</h2>
-      <p>{{ '%.5f'|format(item.point[0]) }}, {{ '%.5f'|format(item.point[1]) }}</p></div>
-    <div><strong>{{ item.area_ha|number(' га') }}</strong><small>{{ item.weeks[0]|shortdate }} — {{ item.weeks[-1]|shortdate }}</small></div>
-    <span class="row-arrow" aria-hidden="true">→</span>
+      <p class="coords">{{ '%.5f'|format(item.point[0]) }}, {{ '%.5f'|format(item.point[1]) }}</p></div>
+    <div class="signal-metrics"><strong class="loss">{{ item.area_ha|number(' га') }}</strong><small>{{ item.weeks[0]|shortdate }} — {{ item.weeks[-1]|shortdate }}</small></div>
+    {{ chevron_right() }}
   </a>
 {% else %}<div class="empty">За выбранную неделю подтверждённых участков нет.</div>{% endfor %}
 </div>

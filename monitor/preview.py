@@ -1,4 +1,9 @@
+"""Быстрая загрузка обзорных снимков Sentinel-2 (L2A_PVI) из каталога без запуска нейросети."""
+
+import hashlib
 import io
+import json
+import time
 from datetime import timedelta
 from urllib.parse import urlsplit
 
@@ -9,13 +14,31 @@ from rasterio.transform import from_bounds
 from rasterio.warp import Resampling, reproject, transform_bounds
 
 from .catalog import API, COLLECTION, session
+from .config import DATA, now
 
+# Разрешённый хост обзорных растров Sentinel-2 и лимит скачивания для защиты от больших ответов.
 HOST = "e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com"
 MAX_BYTES = 2 * 1024**2
 
 
 def catalog_preview(bbox, end):
-    """Make a low-resolution, georeferenced RGB preview without running the model."""
+    """Собрать геопривязанное обзорное RGB-изображение зоны за последние 35 дней с дисковым кэшем."""
+    # Дисковый кэш обзорных превью сохраняется между перезапусками сервера (TTL 6 ч для свежих дат).
+    key = hashlib.sha256(json.dumps(
+        [[round(float(v), 5) for v in bbox], str(end)], sort_keys=True,
+    ).encode()).hexdigest()
+    cache_dir = DATA / "cache/previews"
+    img_path, meta_path = cache_dir / f"{key}.png", cache_dir / f"{key}.json"
+    is_old = end <= now().date() - timedelta(days=7)
+    if img_path.is_file() and meta_path.is_file():
+        age = time.time() - meta_path.stat().st_mtime
+        if is_old or age < 6 * 3600:
+            try:
+                meta = json.loads(meta_path.read_text(encoding="utf-8"))
+                return meta["day"], img_path.read_bytes()
+            except (OSError, ValueError, KeyError):
+                pass
+
     start = end - timedelta(days=35)
     with session() as client:
         response = client.post(f"{API}/search", json={
@@ -28,12 +51,14 @@ def catalog_preview(bbox, end):
         for item in response.json()["features"]:
             asset = item["assets"].get("preview", {})
             url = urlsplit(asset.get("href", ""))
+            # Проверяем домен и путь, чтобы исключить SSRF и нецелевые файлы.
             if url.scheme == "https" and url.netloc == HOST and url.path.endswith("/L2A_PVI.tif"):
                 scenes.append((item["properties"]["datetime"][:10],
                                item["properties"].get("eo:cloud_cover", 100), url.geturl()))
         if not scenes:
             return None
 
+        # Проецируем обзорные тайлы самого свежего дня на общую сетку веб-Меркатора (EPSG:3857).
         w, s, e, n = transform_bounds("EPSG:4326", "EPSG:3857", *bbox)
         edge = max(e-w, n-s)
         shape = max(1, round(740*(n-s)/edge)), max(1, round(740*(e-w)/edge))
@@ -65,4 +90,15 @@ def catalog_preview(bbox, end):
             return None
         output = io.BytesIO()
         Image.fromarray(np.moveaxis(final, 0, 2)).save(output, format="PNG")
-        return latest, output.getvalue()
+        raw = output.getvalue()
+        try:
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            tmp_img = img_path.with_suffix(".tmp")
+            tmp_img.write_bytes(raw)
+            tmp_img.replace(img_path)
+            tmp_meta = meta_path.with_suffix(".tmp")
+            tmp_meta.write_text(json.dumps({"day": latest}), encoding="utf-8")
+            tmp_meta.replace(meta_path)
+        except OSError:
+            pass
+        return latest, raw

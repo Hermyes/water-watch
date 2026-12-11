@@ -1,3 +1,5 @@
+"""Недельные сравнения масок воды, построение временных рядов и выделение сигналов отступления берега."""
+
 from contextlib import ExitStack
 from pathlib import Path
 
@@ -12,16 +14,19 @@ from .raster import UNKNOWN, render_png
 
 
 def aligned(rasters):
+    """Проверить, что все растры имеют одинаковые размеры, проекцию и геопривязку."""
     a = rasters[0]
     return all((f.width, f.height, f.crs, f.transform) == (a.width, a.height, a.crs, a.transform)
                for f in rasters[1:])
 
 
 def unavailable(reason):
+    """Сформировать ответ об отказе в сравнении с понятным объяснением причины."""
     return {"ok": False, "reason": reason}
 
 
 def enough(shared, total, base_shared, base_total):
+    """Проверить достаточность общего покрытия зоны (≥85%) и видимости исходной воды (≥90%)."""
     if not total or shared / total < COVERAGE:
         return "Общее покрытие ниже 85%."
     if base_total and base_shared / base_total < BASE_WATER_COVERAGE:
@@ -30,6 +35,7 @@ def enough(shared, total, base_shared, base_total):
 
 
 def pair(before, after, *, overlay=None, bbox=None) -> dict:
+    """Сравнить две недели на их общей безоблачной площади и при необходимости собрать PNG-карту изменений."""
     if not before or not after or not before.get("mask") or not after.get("mask"):
         return unavailable("Для обеих недель нужны пригодные наблюдения.")
     seen = old = lost = gained = 0
@@ -41,6 +47,7 @@ def pair(before, after, *, overlay=None, bbox=None) -> dict:
         output = None
         if overlay:
             output = stack.enter_context(rasterio.open(overlay.with_suffix(".tif"), "w", **a.profile))
+        # Считаем прирост и потерю воды блочно, чтобы не загружать крупные маски целиком в RAM.
         for _, window in a.block_windows(1):
             x, y = a.read(1, window=window), b.read(1, window=window)
             common = (x != UNKNOWN) & (y != UNKNOWN)
@@ -77,6 +84,7 @@ def pair(before, after, *, overlay=None, bbox=None) -> dict:
 
 
 def series(weeks: list) -> dict:
+    """Построить сопоставимый временной ряд площади воды на пересечении валидных областей всех полных недель."""
     good = [item for item in weeks if item.get("mask") and item["coverage"] >= COVERAGE
             and not item.get("partial")]
     if len(good) < 2:
@@ -101,6 +109,10 @@ def series(weeks: list) -> dict:
 
 
 def signals(before, middle, after, temporary: Path):
+    """Выделить связные участки устойчивого отступления воды (≥2 га) по тройке последовательных полных недель.
+
+    Пиксель включается в сигнал, если он был водой в базовую неделю и сушей в обе последующие.
+    """
     if any(not item or not item.get("mask") or item.get("partial") for item in (before, middle, after)):
         return []
     seen = old = 0
@@ -122,6 +134,7 @@ def signals(before, middle, after, temporary: Path):
         if enough(seen, after["zone_pixels"], old, round((before["water_ha"] or 0) / PIXEL_HA)):
             return []
         found = []
+        # Векторизуем 4-связные полигоны потерь, фильтруем по порогу площади и переводим геометрию в WGS84.
         with rasterio.open(temporary) as src:
             for geometry, value in shapes(rasterio.band(src, 1), transform=src.transform, connectivity=4):
                 if value != 1:

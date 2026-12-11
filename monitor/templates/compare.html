@@ -8,18 +8,22 @@
 <section class="surface padded chart-surface">
   <form class="comparison-form" method="get" action="{{ url_for('compare_page') }}">
     <input type="hidden" name="week" value="{{ week }}">
-    <fieldset><legend>Зоны для сравнения</legend><div class="comparison-options">
-    {% for zone in zones %}<label><input type="checkbox" name="zone" value="{{ zone.id }}"{% if zone in chosen %} checked{% endif %}> {{ zone.name }}</label>{% endfor %}
+    <fieldset><legend>Зоны для сравнения <span class="legend-hint">до 3 зон</span></legend><div class="comparison-options">
+    {% for zone in zones %}<label class="zone-chip"><input type="checkbox" name="zone" value="{{ zone.id }}"{% if zone in chosen %} checked{% endif %}><span>{{ zone.name }}</span></label>{% endfor %}
     </div></fieldset>
-    <button class="button" type="submit">Сравнить</button>
+    <button class="button primary" type="submit">Сравнить</button>
   </form>
-  <canvas class="chart" id="comparison-chart" role="img" aria-label="Недельное изменение площади воды в процентах"></canvas>
+  <div class="chart-wrap">
+    <canvas class="chart" id="comparison-chart" role="img" aria-label="Недельное изменение площади воды в процентах"></canvas>
+    <div class="chart-tooltip" hidden></div>
+  </div>
   <div class="chart-caption" id="comparison-caption" aria-live="polite"></div>
 </section>
 <div class="comparison-results">
   {% for zone in chosen %}
   <a class="surface padded comparison-item" href="{{ zone_href(zone, week) }}">
-    <h2>{{ zone.name }}</h2><p>{{ (zone.change.delta_ha if zone.change.ok else none)|delta(' га') }}</p>
+    <h2>{{ zone.name }}</h2>
+    <p class="{% if zone.change.ok and zone.change.delta_ha < 0 %}loss{% elif zone.change.ok and zone.change.delta_ha > 0 %}gain{% endif %}">{{ (zone.change.delta_ha if zone.change.ok else none)|delta(' га') }}</p>
     <small>{{ 'Изменение к предыдущей неделе' if zone.change.ok else zone.change.reason }}</small>
   </a>
   {% else %}<div class="empty">Добавьте зону, чтобы увидеть сравнение.</div>{% endfor %}

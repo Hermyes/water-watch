@@ -10,8 +10,16 @@
   <section class="surface padded"><h2>Зоны</h2>
     <ul class="link-list">
       {% for zone in zones %}
-      <li><a href="{{ zone_href(zone, week) }}"><strong>{{ zone.name }}</strong><small>{{ ('Снимок ' ~ zone.frame.days[-1]|shortdate) if zone.frame else 'Расчётного снимка пока нет' }}</small></a><button type="button" class="button icon-button" data-focus="{{ zone.id }}" aria-label="Показать на карте {{ zone.name }}">⌖</button></li>
-      {% else %}<li>Зоны появятся после добавления.</li>{% endfor %}
+      <li>
+        <a href="{{ zone_href(zone, week) }}">
+          <strong>{{ zone.name }}</strong>
+          <small>{{ ('Снимок ' ~ zone.frame.days[-1]|shortdate) if zone.frame else 'Расчётного снимка пока нет' }}</small>
+        </a>
+        <button type="button" class="button icon-button subtle" data-focus="{{ zone.id }}" aria-label="Показать на карте {{ zone.name }}" title="Показать на карте">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="4.5" stroke="currentColor" stroke-width="1.5"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </button>
+      </li>
+      {% else %}<li class="empty-inline">Зоны появятся после добавления.</li>{% endfor %}
     </ul>
   </section>
 </div>
